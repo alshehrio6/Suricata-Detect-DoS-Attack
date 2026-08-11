@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# suricata-config-changes.yaml
+#
+# These are the ONLY two changes made to the default /etc/suricata/suricata.yaml
+# for this project. The full suricata.yaml is very large; this file documents the
+# exact edits so anyone can reproduce the setup.
+# ---------------------------------------------------------------------------
+
+# 1) Set HOME_NET to the detector (Ubuntu) VM's host-only IP address.
+#    Replace with your own Ubuntu IP (find it with:  ip a).
+vars:
+  address-groups:
+    HOME_NET: "[192.168.72.129]"
+    EXTERNAL_NET: "!$HOME_NET"
+
+# 2) Load the custom DoS rule file (under the rule-files: section).
+#    The file must live in the default-rule-path (usually /var/lib/suricata/rules).
+default-rule-path: /var/lib/suricata/rules
+rule-files:
+  - detect-dos.rules
+
+# ---------------------------------------------------------------------------
+# Run the detector with:
+#   sudo suricata -c /etc/suricata/suricata.yaml -i ens33
+#   (replace ens33 with your interface name from `ip a`)
+# Watch alerts with:
+#   sudo tail -f /var/log/suricata/fast.log
+# ---------------------------------------------------------------------------
