@@ -1,0 +1,13 @@
+08/08/2026-20:25:45.727764  [**] [1:1000005:1] LOCAL DOS SYN packet flood inbound, Potential DOS [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.72.128:7689 -> 192.168.72.129:80
+08/08/2026-20:25:50.683437  [**] [1:1000005:1] LOCAL DOS SYN packet flood inbound, Potential DOS [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.72.128:56267 -> 192.168.72.129:80
+
+# ---------------------------------------------------------------------------
+# Sample alert output captured during the SYN-flood experiment.
+#   Attacker (Kali):   192.168.72.128
+#   Detector (Ubuntu): 192.168.72.129, port 80
+#   Attack: sudo timeout 10 hping3 -S -p 80 --flood 192.168.72.129
+#           -> 375,702 packets sent in 10 seconds
+#   Result: alert fired immediately (rule SID 1000005).
+#
+# Normal traffic (ping) produced NO alert - see the report for the baseline.
+# ---------------------------------------------------------------------------
