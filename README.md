@@ -133,7 +133,7 @@ Suricata detected the SYN Flood traffic and generated the expected alert:
 
 `LOCAL DOS SYN packet flood inbound, Potential DOS`
 
-![DoS Attack Detected](18-dos-attack-detected.jpeg)
+![DoS Attack Detected](18-ddos-attack-detected.jpeg)
 
 ---
 
