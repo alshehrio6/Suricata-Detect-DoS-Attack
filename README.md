@@ -45,7 +45,7 @@ The rules use SYN flags with a threshold of 5000 packets within 5 seconds.
 
 During setup, the required rules directory had to be created and permissions were handled before the rules could be verified.
 
-![DoS Rule Configuration](04-ddos-rule-config.jpeg)
+![DoS Rule Configuration](04-dos-rule-config.jpeg)
 
 ![Detect DoS Rule File](05-detect-dos-rule-file.jpeg)
 
@@ -133,7 +133,7 @@ Suricata detected the SYN Flood traffic and generated the expected alert:
 
 `LOCAL DOS SYN packet flood inbound, Potential DOS`
 
-![DoS Attack Detected](18-ddos-attack-detected.jpeg)
+![DoS Attack Detected](18-dos-attack-detected.jpeg)
 
 ---
 
