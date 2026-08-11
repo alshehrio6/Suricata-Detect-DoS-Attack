@@ -41,10 +41,6 @@ The screenshots included in this repository show the main steps of the project, 
 
 ## Result
 
-The experiment demonstrated that Suricata can monitor network traffic and detect suspicious traffic patterns associated with DDoS attacks.
+The experiment demonstrated that Suricata can monitor network traffic and detect suspicious traffic patterns associated with DDoS attacks, does an alert and stops the attack.
 
 The project helped demonstrate the practical use of an Intrusion Detection System in network security.
-
-## Author
-
-Osama Alshahri
