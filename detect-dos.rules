@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# detect-dos.rules
+# Custom Suricata rules to detect a TCP SYN-flood (DoS) attack.
+#
+# Place this file in:  /etc/suricata/rules/detect-dos.rules
+# and reference it under "rule-files:" in /etc/suricata/suricata.yaml
+#
+# THRESHOLD EXPLAINED:
+#   threshold: type both, track by_dst, count 5000, seconds 5
+#   -> Suricata raises ONE alert only after it sees 5000 SYN packets
+#      to the same destination within a 5-second window (= 1000 SYN/sec).
+#   -> Normal browsing / ping never reaches this rate, so no false alerts.
+#   -> An hping3 --flood easily exceeds it, so the attack is caught.
+#   You can lower count (e.g. 500) to make detection more sensitive,
+#   or raise it to reduce noise. Justify your chosen value in the report.
+# ---------------------------------------------------------------------------
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LOCAL DOS SYN packet flood inbound, Potential DOS"; flow:to_server; flags:S,12; threshold: type both, track by_dst, count 5000, seconds 5; classtype:misc-activity; sid:1000005; rev:1;)
+
+alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:"LOCAL DOS SYN packet flood outbound, Potential DOS"; flow:to_server; flags:S,12; threshold: type both, track by_dst, count 5000, seconds 5; classtype:misc-activity; sid:1000006; rev:1;)
