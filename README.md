@@ -41,6 +41,8 @@ The screenshots included in this repository show the main steps of the project, 
 
 ## Result
 
-The experiment demonstrated that Suricata can monitor network traffic and detect suspicious traffic patterns associated with DDoS attacks, does an alert and stops the attack.
+The experiment demonstrated that Suricata can monitor network traffic and successfully detect SYN flood traffic.
 
-The project helped demonstrate the practical use of an Intrusion Detection System in network security.
+During the attack simulation, Suricata generated alerts for the suspicious SYN packets, confirming that the custom detection rules were working correctly.
+
+This project demonstrates the practical use of Suricata as an Intrusion Detection System (IDS) for detecting network attacks.
