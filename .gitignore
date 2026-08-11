@@ -1,0 +1,10 @@
+# Suricata runtime logs (keep only curated samples in sample-logs/)
+*.log
+!sample-logs/*.log
+eve.json
+stats.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
